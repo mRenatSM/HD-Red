@@ -783,7 +783,7 @@ class MainActivity : Activity() {
                 Prefs.getCustomArgs(this).ifEmpty { "Не заданы (используется выбранный пресет)" }
             ) {
                 val input = EditText(this).apply {
-                    setText(Prefs.getCustomArgs(this))
+                    setText(Prefs.getCustomArgs(this@MainActivity))
                     hint = "Например: -A torst -o1 -r1+s -a1"
                 }
                 AlertDialog.Builder(this)
@@ -806,7 +806,7 @@ class MainActivity : Activity() {
             expCard.addView(makeActionRow("Порт прокси", Prefs.getProxyPort(this).toString()) {
                 val input = EditText(this).apply {
                     inputType = InputType.TYPE_CLASS_NUMBER
-                    setText(Prefs.getProxyPort(this).toString())
+                    setText(Prefs.getProxyPort(this@MainActivity).toString())
                 }
                 AlertDialog.Builder(this)
                     .setTitle("Порт локального прокси")
